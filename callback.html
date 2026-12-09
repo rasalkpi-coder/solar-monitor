@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>অথোরাইজেশন কোড</title>
+</head>
+<body style="font-family: sans-serif; text-align: center; margin-top: 50px;">
+  <h2>আপনার অথোরাইজেশন কোড</h2>
+  <p id="msg">খোঁজা হচ্ছে...</p>
+  <script>
+    const code = new URLSearchParams(location.search).get('code');
+    const el = document.getElementById('msg');
+    if (code) {
+      el.innerHTML = '<code style="font-size:18px;word-break:break-all">' + code.replace(/[<>&"]/g, '') + '</code><p>এই কোডটি কপি করে পরের ধাপে ব্যবহার করুন। কোডটি কাউকে দেখাবেন না।</p>';
+    } else {
+      el.textContent = 'কোনো কোড পাওয়া যায়নি।';
+    }
+  </script>
+</body>
+</html>

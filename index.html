@@ -4,9 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>সোলার মনিটর</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+    .box { display: inline-block; padding: 24px 40px; border: 2px solid #f5a623; border-radius: 12px; }
+    .big { font-size: 48px; font-weight: bold; color: #f5a623; }
+  </style>
 </head>
-<body style="font-family: sans-serif; text-align: center; margin-top: 50px;">
+<body>
   <h1>আমার সোলার মনিটর</h1>
-  <p>আমার প্রথম GitHub Pages ওয়েবসাইট চালু হয়েছে!</p>
+  <div class="box">
+    <div>বর্তমান পাওয়ার</div>
+    <div class="big" id="power">...</div>
+    <div id="time"></div>
+  </div>
+
+  <script>
+    fetch('data.json?t=' + Date.now())
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById('power').textContent = d.power_kw + ' kW';
+        document.getElementById('time').textContent = 'আপডেট: ' + d.updated;
+      })
+      .catch(() => {
+        document.getElementById('power').textContent = 'ডাটা পাওয়া যায়নি';
+      });
+  </script>
 </body>
 </html>

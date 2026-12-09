@@ -1,0 +1,45 @@
+name: Sungrow first authorization
+
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Authorization code from callback page"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sungrow
+  cancel-in-progress: false
+
+jobs:
+  init:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install libraries
+        run: pip install sungrow-isolarcloud cryptography
+
+      - name: Exchange code for tokens
+        env:
+          SUNGROW_APPKEY: ${{ secrets.SUNGROW_APPKEY }}
+          SUNGROW_SECRET: ${{ secrets.SUNGROW_SECRET }}
+          SUNGROW_TOKEN_PASSPHRASE: ${{ secrets.SUNGROW_TOKEN_PASSPHRASE }}
+          SUNGROW_APP_ID: "5032"
+          SUNGROW_AUTH_CODE: ${{ github.event.inputs.code }}
+        run: python scripts/sungrow.py init
+
+      - name: Save encrypted tokens
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add tokens.enc
+          git commit -m "Save encrypted tokens" || echo "No changes"
+          git push
